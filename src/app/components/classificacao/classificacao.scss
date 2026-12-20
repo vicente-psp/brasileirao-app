@@ -11,6 +11,10 @@
     tr {
       height: 35px;
 
+      mat-spinner {
+        margin: 10px auto;
+      }
+
       &.border-bottom, &.border-top {
         border-bottom: 1px solid #aaa8a8;
       }

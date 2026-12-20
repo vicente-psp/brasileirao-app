@@ -1,6 +1,7 @@
 import { AsyncPipe, DecimalPipe, UpperCasePipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { ChartConfiguration, ChartType } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 
@@ -32,7 +33,7 @@ import { EMPTY, map, Observable, tap } from 'rxjs';
 } */
 
 @Component({
-  imports: [DecimalPipe, UpperCasePipe, BaseChartDirective, AsyncPipe],
+  imports: [DecimalPipe, UpperCasePipe, BaseChartDirective, AsyncPipe, MatProgressSpinnerModule],
   selector: 'app-classificacao',
   styleUrl: './classificacao.scss',
   templateUrl: './classificacao.html',
@@ -43,6 +44,7 @@ export class Classificacao implements OnInit {
   // lista: ITabela[] = [];
   lista$: Observable<ITabela[]> = EMPTY;
   zona = ZonaEnum;
+  isLoading = true;
   // barChartData: any;
 
   /* lineChartData: ChartConfiguration['data'] = {
@@ -103,6 +105,7 @@ export class Classificacao implements OnInit {
         console.log('resp =>', resp);
       }
     }); */
+
     this.lista$ = this.classificacaoService.listarClassificacao().pipe(
       tap(response => {
         response.forEach(obj => {
@@ -147,6 +150,7 @@ export class Classificacao implements OnInit {
               }
             }
           }
+          this.isLoading = false;
         })
       })
     );
@@ -175,9 +179,9 @@ TODO:
         cada partida para saber em que posição o time terminou (naquela data ou rodada) - ok
       - colocar cor do time na tabela time (db.json) - ok
       - receber dinamicamente os dados do time - ok
-      - números decimais
+      - tirar números decimais da tabela - ok
       - incluir data do jogo
-      - colocar um loading
+      - colocar um loading - ok
     estilizar barra vertical | coluna destaque
     colocar barra e estilizar abaixo do percentual | coluna aproveitamento
 

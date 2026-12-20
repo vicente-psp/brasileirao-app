@@ -16,7 +16,6 @@
       <th class="ultimas-partidas">ÚLTIMOS 5</th>
       <th class="acao"></th>
     </tr>
-    <!-- @for (obj of lista; track $index; let isLast = $last;) { -->
     @for (obj of lista$ | async; track $index; let isLast = $last;) {
       <tr [class.border-bottom]="!isLast">
         <td class="destaque">|</td>
@@ -90,21 +89,12 @@
         </tr>
       }
     }
+    @if (isLoading) {
+      <tr>
+        <td colspan="14">
+          <mat-spinner />
+        </td>
+      </tr>
+    }
   </table>
 </div>
-
-<!-- <table style="width: 100%;">
-  <caption>Estoque da Livraria Vagalume — 5 de julho</caption>
-  <thead>
-    <tr>
-      <th scope="col" rowspan="2">Título</th>
-      <th scope="colgroup" colspan="2">Preço</th>
-      <th scope="col" rowspan="2">Estoque</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="4">89,90</td>
-    </tr>
-  </tbody>
-</table> -->
