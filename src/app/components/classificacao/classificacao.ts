@@ -150,8 +150,8 @@ export class Classificacao implements OnInit {
               }
             }
           }
-          this.isLoading = false;
-        })
+        });
+        this.isLoading = false;
       })
     );
     /* this.classificacaoService.listarClassificacao().subscribe(resp => {
