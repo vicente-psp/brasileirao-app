@@ -1,0 +1,110 @@
+<div class="table-custom">
+  <table>
+    <tr class="cabecalho">
+      <th class="destaque"></th>
+      <th class="posicao">POS</th>
+      <th class="clube">CLUBE</th>
+      <th class="pontos">PTS</th>
+      <th class="jogos">J</th>
+      <th class="vitorias">V</th>
+      <th class="empates">E</th>
+      <th class="derrotas">D</th>
+      <th class="golsPro">GP</th>
+      <th class="golsContra">GC</th>
+      <th class="saldoGols">SG</th>
+      <th class="aproveitamento">% APROV</th>
+      <th class="ultimas-partidas">ÚLTIMOS 5</th>
+      <th class="acao"></th>
+    </tr>
+    <!-- @for (obj of lista; track $index; let isLast = $last;) { -->
+    @for (obj of lista$ | async; track $index; let isLast = $last;) {
+      <tr [class.border-bottom]="!isLast">
+        <td class="destaque">|</td>
+        <td class="posicao">{{obj.posicao}}º</td>
+        <td class="clube">
+          <div class="content">
+            <img [src]="obj.time.escudo" [alt]="'Escudo do ' + obj.time.nome" class="escudo" />
+            <div class="descricao">
+              <span class="nome">{{obj.time.nome}}</span>
+              <span class="sigla-estado">{{obj.time.sigla}} • {{obj.time.estado | uppercase}}</span>
+            </div>
+          </div>
+        </td>
+        <td class="pontos">
+          <span [class]="{
+            'libertadores': obj.zona === zona.LIBERTADORES,
+            'pre-libertadores': obj.zona === zona.PRE_LIBERTADORES,
+            'sul-americana': obj.zona === zona.SUL_AMERICANA,
+            'rebaixamento': obj.zona === zona.REBAIXAMENTO,
+          }">
+            {{obj.pontos}}
+          </span>
+        </td>
+        <td class="jogos">{{obj.jogos}}</td>
+        <td class="vitorias">{{obj.vitorias}}</td>
+        <td class="empates">{{obj.empates}}</td>
+        <td class="derrotas">{{obj.derrotas}}</td>
+        <td class="golsPro">{{obj.golsPro}}</td>
+        <td class="golsContra">{{obj.golsContra}}</td>
+        <td class="saldoGols">
+          @if (obj.saldoGols > 0) {
+            <span class="gols-positivo">
+              +{{obj.saldoGols}}
+            </span>
+          } @else if (obj.saldoGols < 0) {
+            <span class="gols-negativo">
+              {{obj.saldoGols}}
+            </span>
+          } @else {
+            {{obj.saldoGols}}
+          }
+        </td>
+        <td class="aproveitamento">{{obj.aproveitamento | number:'1.1-2'}}%</td>
+        <!-- <td>
+          <div class="ultimas-partidas">
+            @for (item of obj.ultimasPartidas; track $index) {
+              {{item}}
+            }
+          </div>
+        </td> -->
+        <td class="ultimas-partidas">
+          <div class="content">
+            @for (item of obj.ultimasPartidas; track $index) {
+              <div class="content--item" [class]="{vitoria: item.status === 'V', derrota: item.status === 'D', empate: item.status === 'E'}">
+                {{ item.status }}
+              </div>
+            }
+          </div>
+        </td>
+        <td class="acao">
+          <span class="material-symbols-outlined" (click)="toggleAcao(obj)">
+            {{!!obj.isOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}
+          </span>
+        </td>
+      </tr>
+      @if (!!obj.isOpen) {
+        <tr [class.border-bottom]="!isLast" [class.border-top]="isLast">
+          <td colspan="14">
+            <canvas baseChart [data]="obj.lineChartData" [options]="obj.lineChartOptions" [type]="lineChartType"></canvas>
+          </td>
+        </tr>
+      }
+    }
+  </table>
+</div>
+
+<!-- <table style="width: 100%;">
+  <caption>Estoque da Livraria Vagalume — 5 de julho</caption>
+  <thead>
+    <tr>
+      <th scope="col" rowspan="2">Título</th>
+      <th scope="colgroup" colspan="2">Preço</th>
+      <th scope="col" rowspan="2">Estoque</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="4">89,90</td>
+    </tr>
+  </tbody>
+</table> -->

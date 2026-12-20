@@ -1,0 +1,132 @@
+.table-custom {
+  border: 1px solid #aaa8a8;
+  border-radius: 5px;
+
+  table {
+    width: 100%;
+    font-family: sans-serif;
+    font-size: 12px;
+    border-collapse: collapse;
+
+    tr {
+      height: 35px;
+
+      &.border-bottom, &.border-top {
+        border-bottom: 1px solid #aaa8a8;
+      }
+
+      td {
+        text-align: center;
+
+        font-size: xx-small; // remover depois de estilizar
+
+        &.clube {
+          .content {
+            display: flex;
+            align-items: center;
+
+            .escudo {
+              width: 14px;
+            }
+
+            .descricao {
+              display: flex;
+              flex-direction: column;
+              margin-left: 4px;
+
+              .sigla-estado {
+                font-size: 6px;
+                color: #aaa7a7;
+              }
+            }
+          }
+        }
+      }
+
+      &.cabecalho {
+        background-color: #f6f4f4;
+        color: #646262;
+      }
+
+      .clube {
+        text-align: start;
+        width: 110px;
+      }
+
+      .pontos {
+        font-weight: bold;
+      }
+
+      .aproveitamento {
+        width: 65px;
+      }
+
+      .ultimas-partidas {
+        width: 100px;
+
+        .content {
+          color: white;
+          display: flex;
+          font-size: smaller;
+          font-weight: 700;
+          gap: 2px;
+          justify-content: center;
+
+          &--item {
+            width: 18px;
+            height: 18px;
+            align-content: center;
+            text-align: center;
+            border-radius: 3px;
+
+            &.vitoria {
+              background-color: green;
+            }
+
+            &.derrota {
+              background-color: red;
+            }
+
+            &.empate {
+              background-color: gray;
+            }
+          }
+        }
+      }
+
+      .acao {
+        // align-items: center; // usar se for para outros elementos tipo ícone
+        vertical-align: middle;
+        text-align: center;
+
+        span {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+
+.libertadores {
+  color: rgb(1, 130, 1);
+}
+
+.pre-libertadores {
+  color: rgb(69, 227, 95);
+}
+
+.sul-americana {
+  color: rgb(67, 174, 241);
+}
+
+.rebaixamento {
+  color: red;
+}
+
+.gols-positivo {
+  color: rgb(1, 130, 1);
+}
+
+.gols-negativo {
+  color: red;
+}
